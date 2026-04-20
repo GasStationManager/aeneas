@@ -71,7 +71,7 @@ let name_to_pattern (span : Meta.span option) (ctx : 'a Charon.NameMatcher.ctx)
   if !Config.fail_hard then Charon.NameMatcher.name_to_pattern ctx c n
   else
     try Charon.NameMatcher.name_to_pattern ctx c n
-    with Not_found ->
+    with Not_found | Failure _ ->
       [%craise_opt_span] span
         "Could not convert the name to a pattern because of missing \
          definition(s)"
